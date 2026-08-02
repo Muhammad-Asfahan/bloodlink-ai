@@ -1,0 +1,92 @@
+.request-card {
+  max-width: 560px;
+  margin: 48px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(22,35,63,0.08), 0 12px 32px rgba(22,35,63,0.10);
+  padding: 40px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.request-card .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C0273A;
+  margin: 0 0 8px;
+}
+
+.request-card h1 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #16233F;
+  margin: 0 0 12px;
+}
+
+.request-card .subhead {
+  color: #5A6478;
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #16233F;
+}
+
+.request-form input,
+.request-form select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid #DDE2EA;
+  border-radius: 8px;
+  background: #FAFBFC;
+  color: #16233F;
+  outline: none;
+}
+
+.request-form input:focus,
+.request-form select:focus {
+  border-color: #C0273A;
+  box-shadow: 0 0 0 3px rgba(192,39,58,0.12);
+}
+
+.location-btn {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid #DDE2EA;
+  color: #16233F;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  background: #C0273A;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit-btn:disabled { opacity: 0.6; }
+
+.form-error { color: #C0273A; font-size: 13px; }
+.form-success { color: #3F8757; font-size: 13px; font-weight: 600; }
