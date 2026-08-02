@@ -173,3 +173,20 @@
   color: #C0273A;
   font-size: 13px;
 }
+.browse-others {
+  margin-bottom: 24px;
+}
+
+.browse-others summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5A6478;
+  margin-bottom: 12px;
+}
+
+.matches-card .subhead {
+  color: #5A6478;
+  font-size: 14px;
+  margin: -12px 0 24px;
+}

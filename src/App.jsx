@@ -12,6 +12,12 @@ const TABS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState('donor')
+  const [justSubmittedRequestId, setJustSubmittedRequestId] = useState(null)
+
+  function handleRequestSubmitted(newRequestId) {
+    setJustSubmittedRequestId(newRequestId)
+    setActiveTab('matches')
+  }
 
   return (
     <div className="app-background">
@@ -28,8 +34,8 @@ function App() {
       </div>
 
       {activeTab === 'donor' && <DonorSignupForm />}
-      {activeTab === 'hospital' && <RequestForm />}
-      {activeTab === 'matches' && <MatchResults />}
+      {activeTab === 'hospital' && <RequestForm onSubmitted={handleRequestSubmitted} />}
+      {activeTab === 'matches' && <MatchResults initialRequestId={justSubmittedRequestId} />}
     </div>
   )
 }

@@ -4,7 +4,7 @@ import './RequestForm.css'
 
 const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
-export default function RequestForm() {
+export default function RequestForm({ onSubmitted }) {
   const [form, setForm] = useState({
     hospitalName: '',
     bloodTypeNeeded: '',
@@ -33,15 +33,19 @@ export default function RequestForm() {
     setStatus('saving')
     setErrorMsg('')
 
-    const { error } = await supabase.from('requests').insert({
-      hospital_name: form.hospitalName,
-      blood_type_needed: form.bloodTypeNeeded,
-      units_needed: Number(form.unitsNeeded),
-      urgency: form.urgency,
-      contact_info: form.contactInfo,
-      latitude: coords?.lat ?? null,
-      longitude: coords?.lng ?? null,
-    })
+    const { data, error } = await supabase
+      .from('requests')
+      .insert({
+        hospital_name: form.hospitalName,
+        blood_type_needed: form.bloodTypeNeeded,
+        units_needed: Number(form.unitsNeeded),
+        urgency: form.urgency,
+        contact_info: form.contactInfo,
+        latitude: coords?.lat ?? null,
+        longitude: coords?.lng ?? null,
+      })
+      .select()
+      .single()
 
     if (error) {
       setStatus('error')
@@ -52,6 +56,10 @@ export default function RequestForm() {
     setStatus('success')
     setForm({ hospitalName: '', bloodTypeNeeded: '', unitsNeeded: 1, urgency: 'urgent', contactInfo: '' })
     setCoords(null)
+
+    if (onSubmitted && data) {
+      onSubmitted(data.id)
+    }
   }
 
   return (
